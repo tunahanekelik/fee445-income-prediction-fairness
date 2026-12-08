@@ -1,0 +1,21 @@
+# Local reports, slides, and HTML exports (kept local only)
+*.md
+!README.md
+*.html
+
+# Generated datasets, trained models, and outputs
+data/
+outputs/
+
+# Python & IDE artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.env
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
