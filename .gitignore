@@ -1,7 +1,9 @@
-# Local reports, slides, and HTML exports (kept local only)
+# Local reports, slides, HTML exports, and archives (kept local only)
 *.md
 !README.md
 *.html
+!frontend/*.html
+*.zip
 
 # Generated datasets, trained models, and outputs
 data/
