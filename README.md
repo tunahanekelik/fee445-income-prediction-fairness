@@ -11,7 +11,7 @@ This repository unifies a modular four-stage Python analytical pipeline (`src/01
 - **Strong Predictive Baseline:** Leak-free `ColumnTransformer` + **XGBoost** pipeline achieves **`0.9270` ROC-AUC**, **`86.61%` Accuracy**, and **`0.7110` F1-Score** on the held-out test set (`n = 9,045`).
 - **Proxy Discrimination Diagnosis (TreeSHAP):** Quantitatively proves why *"fairness through unawareness"* (dropping `sex`) fails — `Marital Status: Married-civ-spouse` (`#1`, `Mean |SHAP| = 1.0207`), `Sex: Female` (`#8`, `0.1297`), `Relationship: Husband` (`#10`, `0.1141`), and `Relationship: Wife` (`#14`, `0.0867`) encode direct and proxy gender signals.
 - **High-Efficiency Bias Mitigation (`ThresholdOptimizer`):** Calibrating group-specific Equalized Odds decision thresholds (`Male ≈ 0.5673` vs. `Female ≈ 0.2261`) cuts **Gender Equalized Odds Difference (EOD) by `95.4%`** (`0.0961 → 0.0044`) at just **`-0.92 pp` accuracy cost**, and narrows the **White–Black True Positive Rate (Recall) gap by `74.5%`** (`14.76 pp → 3.77 pp`).
-- **Zero-CDN Offline Web Studio (`FairScore AI`):** Bundled Tailwind CSS, Chart.js, Lucide Icons, and local `.woff2` fonts (`Plus Jakarta Sans` & `JetBrains Mono`) run **100% offline** at `http://localhost:8000` with **~25–40 ms** live counterfactual + C++ TreeSHAP inference.
+- **Zero-CDN Offline Web Studio (`FairScore AI`):** Bundled Tailwind CSS, Chart.js, Lucide Icons, and local `.woff2` fonts (`Plus Jakarta Sans` & `JetBrains Mono`) run **100% offline** at `http://localhost:8000` with **~25–40 ms** live counterfactual + C++ TreeSHAP inference, a **16-step interactive spotlight Guided Tour**, and an instant **Bilingual (`EN | TR`)** UI switcher.
 
 ---
 
@@ -21,8 +21,8 @@ This repository unifies a modular four-stage Python analytical pipeline (`src/01
 .
 ├── server.py                               # FastAPI inference server (XGBoost + Fairlearn EO + C++ TreeSHAP)
 ├── frontend/
-│   ├── index.html                          # Executive dark-glass SPA shell (4 views + 300 DPI lightbox)
-│   ├── app.js                              # Debounced live counterfactual studio, custom Chart.js plugins, shortcuts
+│   ├── index.html                          # Executive dark-glass SPA shell (4 views + spotlight tour + lightbox)
+│   ├── app.js                              # Live counterfactual studio, EN/TR i18n, 16-step tour, Chart.js plugins
 │   └── vendor/                             # Bundled offline assets (Tailwind, Chart.js, Lucide, .woff2 fonts)
 ├── src/
 │   ├── 01_eda_and_preprocessing.py         # OpenML/UCI fetch, cleaning, 80/20 stratified split, fig1–fig3
@@ -91,9 +91,11 @@ python server.py
 | **`3`** | **Models & Explainable AI:** Classifier leaderboard (`XGBoost`, `Random Forest`, `Logistic Regression`), grouped metric chart, and Top-10 `Mean \|SHAP\|` bar chart color-coded by `protected`, `proxy`, and `economic` roles + lightbox (`fig4`, `fig5`, `fig8`). |
 | **`4`** | **Fairness Audit & Trade-off:** Interactive `Sex` / `Race` toggle, DPD & EOD before/after chart, Accuracy-vs-EOD Pareto scatter, learned group-specific threshold policy cards (`Male ≈ 0.567` vs. `Female ≈ 0.226`), and subgroup TPR breakdown + lightbox (`fig6`, `fig7`, `fig9`). |
 | **`F`** | Toggle compact-rail **Fullscreen Presentation Mode**. |
+| **`L`** | Instant **Bilingual Switcher (`EN ↔ TR`)** across all views, charts, and the Guided Tour (`0 ms` API overhead; also available via the header `EN \| TR` pill). |
+| **`? Guided Tour`** | Launch the **16-step interactive spotlight walkthrough** (`#tour-btn`; auto-opens once on first visit, supports `←` / `→` / `Enter` / `Esc`). |
 | **`A` / `B` / `C`** | Load calibrated live demo scenarios from any view. |
 | **`M` / `W`** | Switch active customer profile between `Male` (`M`) and `Female` (`W`). |
-| **`←` / `→` / `Esc`** | Navigate previous/next 300 DPI figure or close modal dialogs. |
+| **`←` / `→` / `Esc`** | Navigate previous/next 300 DPI figure (or Guided Tour step) or close modal dialogs. |
 
 ### REST API Endpoints (`server.py`)
 | Method & Path | Description |
